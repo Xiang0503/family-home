@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal approximation quiz</title>
+<style>
+:root{--bg:#EEF3F7;--card:#fff;--ink:#17212B;--mute:#4A5A6A;--line:#C9D8E4;--navy:#1B2D4A;--teal:#14707F;--ok:#1E7A4A;--okbg:#E3F3EA;--bad:#B3372F;--badbg:#FBE6E3;--tint:#EAF3F8;--on-navy:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A28;--card:#172538;--ink:#E8EEF4;--mute:#9DB0C3;--line:#2C4058;--navy:#A9CBEA;--teal:#6CC3D3;--ok:#6FD39C;--okbg:#13352A;--bad:#FF8F85;--badbg:#3B1D1B;--tint:#1B3047;--on-navy:#0F1A28;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1A28;--card:#172538;--ink:#E8EEF4;--mute:#9DB0C3;--line:#2C4058;--navy:#A9CBEA;--teal:#6CC3D3;--ok:#6FD39C;--okbg:#13352A;--bad:#FF8F85;--badbg:#3B1D1B;--tint:#1B3047;--on-navy:#0F1A28;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Times New Roman",Times,"DFKai-SB","BiauKai","標楷體","KaiTi",serif;font-size:19px;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:16px}
+h1{margin:0;font-size:32px;line-height:1.15;color:var(--navy);text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--mute);font-size:17px}
+.bar{display:flex;justify-content:space-between;color:var(--mute);font-size:16px;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Quick Quiz: Normal approximation of the binomial</h1>
+<p class="sub">機率小測驗 · Probability (EMI) · Group 10</p>
+</header>
+<div class="bar"><span id="prog">0 of 3 answered</span><span id="score">Score 0</span></div>
+
+<style>
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.q h2{margin:0;font-size:20px;color:var(--teal)}
+.q p{margin:0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{font:inherit;text-align:left;color:var(--ink);background:var(--tint);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--teal)}
+.opts button:focus-visible,.again:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.opts button:disabled{cursor:default}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.opts button.bad{background:var(--badbg);border-color:var(--bad);color:var(--ink)}
+.fb{padding:10px 14px;border-radius:10px;background:var(--tint);font-size:18px}
+.fb b{color:var(--teal)}
+</style>
+<section class="q" data-ans="c" data-exp="S<sub>n</sub> &gt; 20 means S<sub>n</sub> ∈ {21, 22, …}. The lower boundary of 21 is 21 − 0.5 = 20.5.">
+<h2>Q1</h2>
+<p>To estimate P(S<sub>n</sub> &gt; 20) using the ±0.5 continuity correction, which bound do you use?</p>
+<div class="opts">
+<button type="button" id="q1a" data-k="a">A) 19.5</button>
+<button type="button" id="q1b" data-k="b">B) 20.0</button>
+<button type="button" id="q1c" data-k="c">C) 20.5</button>
+</div>
+<p class="fb" hidden></p>
+</section>
+
+<section class="q" data-ans="b" data-exp="A continuous PDF has zero area at a single point, so the uncorrected formula gives 0. The ±0.5 correction maps k to [k − 0.5, k + 0.5] and recovers the bar area.">
+<h2>Q2</h2>
+<p>Why does the uncorrected normal formula give P(S<sub>n</sub> = k) = 0?</p>
+<div class="opts">
+<button type="button" id="q2a" data-k="a">A) Φ is undefined at integers.</button>
+<button type="button" id="q2b" data-k="b">B) A continuous PDF has zero area at a single point.</button>
+<button type="button" id="q2c" data-k="c">C) Binomial distributions have no point probabilities.</button>
+</div>
+<p class="fb" hidden></p>
+</section>
+
+<section class="q" data-ans="c" data-exp="np = 500 × 0.04 = 20 ≥ 5 and n(1 − p) = 480 ≥ 5, so the condition holds.">
+<h2>Q3</h2>
+<p>For n = 500 and p = 0.04, is the normal approximation reasonable?</p>
+<div class="opts">
+<button type="button" id="q3a" data-k="a">A) No, p = 0.04 is too small.</button>
+<button type="button" id="q3b" data-k="b">B) No, n = 500 is too large.</button>
+<button type="button" id="q3c" data-k="c">C) Yes, np = 20 and n(1 − p) = 480 are both at least 5.</button>
+</div>
+<p class="fb" hidden></p>
+</section>
+
+<style>
+.res{background:var(--navy);color:var(--on-navy);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.res p{margin:0}
+.res .big{font-size:30px;line-height:1.1}
+.again{font:inherit;align-self:flex-start;background:var(--on-navy);color:var(--navy);border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer}
+</style>
+<section class="res" id="res" hidden>
+<p class="big" id="resbig"></p>
+<p id="restxt"></p>
+<button type="button" class="again" id="again">Try again</button>
+</section>
+</div>
+<script>
+(function(){
+  var qs=[].slice.call(document.querySelectorAll('.q'));
+  var done=0,score=0;
+  var prog=document.getElementById('prog'),sc=document.getElementById('score');
+  var res=document.getElementById('res'),big=document.getElementById('resbig'),rt=document.getElementById('restxt');
+  function upd(){
+    prog.textContent=done+' of '+qs.length+' answered';
+    sc.textContent='Score '+score;
+    if(done===qs.length){
+      big.textContent=score+' / '+qs.length;
+      rt.textContent=score===qs.length?'Perfect. Remember: use ±0.5, and check np ≥ 5 and n(1 − p) ≥ 5.':'Review the ±0.5 correction and the np ≥ 5, n(1 − p) ≥ 5 condition on the poster, then try again.';
+      res.hidden=false;
+    }else{res.hidden=true;}
+  }
+  qs.forEach(function(q){
+    var btns=[].slice.call(q.querySelectorAll('button'));
+    var fb=q.querySelector('.fb');
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done)return;
+        q.dataset.done='1';
+        var right=q.dataset.ans,ok=b.dataset.k===right;
+        btns.forEach(function(x){x.disabled=true;if(x.dataset.k===right)x.classList.add('ok');});
+        if(!ok)b.classList.add('bad');
+        fb.innerHTML='<b>'+(ok?'Correct. ':'Not quite. ')+'</b>'+q.dataset.exp;
+        fb.hidden=false;
+        done++;if(ok)score++;upd();
+      });
+    });
+  });
+  document.getElementById('again').addEventListener('click',function(){
+    done=0;score=0;
+    qs.forEach(function(q){
+      delete q.dataset.done;
+      q.querySelector('.fb').hidden=true;
+      [].slice.call(q.querySelectorAll('button')).forEach(function(x){x.disabled=false;x.classList.remove('ok','bad');});
+    });
+    upd();window.scrollTo(0,0);
+  });
+})();
+</script>
+</body>
+</html>
