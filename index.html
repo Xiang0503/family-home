@@ -554,6 +554,19 @@ h2,ol.story b,summary,.menu a b,.song b,.band h1{font-family:"Songti TC","Noto S
  #home .m-stock .go,#home .m-recipe .go{width:36px;height:36px;right:8px;top:8px}
 }
 </style>
+<style id="fix-g">
+#home .when{margin:14px 0 0!important}
+@media (min-width:640px) and (max-width:899px){#home .when{margin:14px 0 0!important}}
+.when-time{white-space:nowrap}
+@media (max-width:639px){
+ .when-time{font-size:min(64px,9.6vw)!important}
+ #home .m-stock,#home .m-recipe{grid-column:1/-1;flex-direction:row;align-items:stretch}
+ #home .m-stock .ic,#home .m-recipe .ic{width:38%;height:auto;min-height:110px;flex:none}
+ #home .m-stock>div:nth-child(2),#home .m-recipe>div:nth-child(2){align-self:center;padding:12px 54px 12px 16px}
+ #home .m-stock .go,#home .m-recipe .go,#home .m-music .go{top:50%;bottom:auto;right:10px;transform:translateY(-50%)}
+ #home .m-stock b,#home .m-recipe b,#home .m-music b{white-space:normal}
+}
+</style>
 
 
 </head>
