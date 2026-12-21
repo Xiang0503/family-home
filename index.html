@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c0e12">
+<meta name="theme-color" content="#fbf6ec">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
@@ -19,6 +19,7 @@
 <meta property="og:description" content="今日新聞、股市摘要、食譜和音樂，給家人看的首頁。">
 <meta property="og:image" content="https://xiang-family.pages.dev/icon-512.png">
 <meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <title>507號</title>
 <style>
 /* 設計構想：深夜的家。黑底、米白大明體標題、一個暖黃色（窗燈）當重點色；首頁是一幅亮著燈的房子插圖，日期與時鐘直接排成大字，四個入口是玻璃質感的膠囊。四個功能各有顏色（新聞藍、股市琥珀、食譜綠、音樂紫）。台股慣例：紅漲綠跌 */
@@ -231,6 +232,330 @@ details[open] summary::after { content: "收起來"; }
 .menu a span.upd { color: var(--a); font-size: 18px; font-weight: 700; line-height: 1.5; margin-top: 2px; }
 .menu a span.upd:empty { display: none; }
 </style>
+<style id="design-v2">
+/* 507號 新版設計：門牌、燈光、便條紙。疊在舊樣式後面，只改外觀，不動頁面結構與字級。 */
+:root {
+  --bg: #f3eadc; --surface: #fffbf3; --ink: #2b2420; --muted: #6f6055; --line: #e6d7bf;
+  --lamp: #f2b544; --glow: #b85a0a; --time: #23483f;
+  --note: #fff1c9; --note-ink: #4a3516;
+  --up: #d23b34; --down: #1d8a4a;
+  --f-news: #2e5a8c; --a-news: #25508a;
+  --f-stock: #9a5b13; --a-stock: #8a4e08;
+  --f-recipe: #3b7547; --a-recipe: #2f6a3d;
+  --f-music: #7a4a8c; --a-music: #6c3f7e;
+  --tint: color-mix(in srgb, var(--fill) 9%, var(--surface));
+  --glass: rgba(255,255,255,.72); --glass-line: rgba(120,85,40,.22);
+  --lift: 0 1px 0 rgba(120,85,40,.06), 0 14px 28px -18px rgba(90,55,15,.45);
+  --soft: 0 1px 0 rgba(120,85,40,.05), 0 8px 18px -14px rgba(90,55,15,.4);
+  --press: #f4e6c9;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0e12; --surface: #161a22; --ink: #f0eadd; --muted: #aaa496; --line: #2a2e37;
+    --lamp: #f4b860; --glow: #f4b860; --time: #f4b860;
+    --note: #2a2417; --note-ink: #f0e2bd;
+    --up: #ff7a73; --down: #5fd488;
+    --f-news: #1b5aa6; --a-news: #8dbbf5; --f-stock: #955500; --a-stock: #f0b95a;
+    --f-recipe: #1f6e49; --a-recipe: #7fd4a6; --f-music: #6341a3; --a-music: #bda8f2;
+    --tint: color-mix(in srgb, var(--fill) 24%, var(--surface));
+    --glass: rgba(255,255,255,.05); --glass-line: rgba(255,255,255,.16);
+    --lift: 0 14px 28px -18px rgba(0,0,0,.8); --soft: 0 8px 18px -14px rgba(0,0,0,.8); --press: #222833;
+    color-scheme: dark;
+  }
+  body { background-image: none !important; }
+}
+html, body { background-color: var(--bg); }
+body { background-image: radial-gradient(1000px 460px at 50% -140px, rgba(255,226,160,.55), transparent 72%), repeating-linear-gradient(135deg, rgba(120,85,40,.028) 0 2px, transparent 2px 9px); }
+.wrap { max-width: 1040px; padding: 0 20px 72px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline-color: #d9731a; }
+
+/* 標題：左邊一小塊燈黃，不再整條橫線 */
+h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 10px; border: 0; padding: 0; margin: 46px 0 16px; color: var(--ink); font-size: 30px; }
+h2::before { content: ""; align-self: center; flex: none; width: 10px; height: 28px; border-radius: 6px; background: var(--lamp); }
+h2 small { margin-left: 0; }
+.stamp { font-size: 17px; }
+em { background: var(--note); color: var(--note-ink); border-color: transparent; }
+
+/* 首頁：封面是一扇亮著燈的窗，日期時間是疊在窗下的門牌 */
+#home { padding-top: 14px; }
+.hero { margin: 0; border-radius: 36px; min-height: 580px; box-shadow: var(--lift); color: #f6efe0; }
+.hero-sub { color: #f6c06a; }
+.hero[data-t="day"] .hero-sub { color: #fff0c8; }
+.when { position: relative; z-index: 2; margin: -46px 14px 0; padding: 18px 24px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--lift); }
+.when::before { content: ""; position: absolute; left: 50%; top: -7px; width: 54px; height: 6px; margin-left: -27px; border-radius: 6px; background: var(--lamp); }
+.when-date { font-size: 24px; font-weight: 700; letter-spacing: .06em; color: var(--ink); }
+.when-date.sun { color: var(--up); }
+.when-time { font-family: var(--font-display); font-size: 60px; font-weight: 900; color: var(--time); letter-spacing: .04em; line-height: 1.2; }
+.weather-now { color: var(--ink); }
+.weather-now a { color: var(--a-news); }
+.when-greet { border-top: 1px dashed var(--line); color: var(--muted); }
+.menu { grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+@media (min-width: 760px) { .menu { grid-template-columns: repeat(4, 1fr); } }
+.menu a { position: relative; flex-direction: column; align-items: stretch; gap: 0; padding: 0; min-height: 0; overflow: hidden; border-radius: 28px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--soft); transition: transform .15s ease, box-shadow .15s ease; }
+.menu a:hover { transform: translateY(-3px); box-shadow: var(--lift); }
+.menu a:active { background: var(--press); }
+.menu .ic { width: auto; height: 118px; border-radius: 0; background: linear-gradient(160deg, var(--f), color-mix(in srgb, var(--f) 72%, #2a1500)); }
+.menu a > div:nth-child(2) { padding: 12px 16px 16px; }
+.menu a b { font-family: var(--font-display); font-size: 28px; font-weight: 900; line-height: 1.3; }
+.menu a span { font-size: 18px; line-height: 1.45; }
+.menu a span.upd { color: var(--a); font-weight: 700; }
+.menu .go { position: absolute; right: 12px; top: 12px; width: 42px; height: 42px; margin: 0; color: #fff; background: rgba(0,0,0,.26); border: 1px solid rgba(255,255,255,.5); backdrop-filter: blur(4px); }
+@media (max-width: 420px) { .menu a b { font-size: 25px; } .menu .ic { height: 100px; } }
+
+/* 內頁頁首：一塊有顏色的圓角牌子 */
+.band { margin: 0 0 28px; padding: 16px 22px 30px; border-radius: 34px; color: #fff; background: linear-gradient(155deg, var(--fill) 0%, color-mix(in srgb, var(--fill) 70%, #2a1500) 100%); box-shadow: var(--lift); }
+.band::after { content: ""; position: absolute; right: -50px; bottom: -90px; width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.09); pointer-events: none; }
+.band h1, .band .stamp { color: #fff; position: relative; z-index: 1; }
+.band .stamp { color: rgba(255,255,255,.92); max-width: 44em; }
+.band .back { position: relative; z-index: 1; background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.5); color: #fff; }
+.band .art { z-index: 0; }
+.band .stale { background: #fff8e6; color: #4a3320; border-color: #e8b050; position: relative; z-index: 1; }
+.back-bottom { background: var(--surface); box-shadow: var(--soft); }
+.back-bottom:active { background: var(--press); }
+
+/* 今天重點：貼在牆上的便條紙；天氣：窗邊的小卡 */
+.lead { position: relative; margin: 6px 0 10px; padding: 22px 26px 20px; background: var(--note); color: var(--note-ink); border: 0; border-radius: 8px 28px 28px 28px; box-shadow: var(--soft); font-size: 22px; }
+.lead::before { content: ""; position: absolute; left: 28px; top: -11px; width: 84px; height: 24px; border-radius: 3px; background: color-mix(in srgb, var(--lamp) 70%, transparent); transform: rotate(-2.5deg); }
+.lead b { color: var(--note-ink); font-family: var(--font-display); font-size: 1.08em; }
+.weather { position: relative; padding: 20px 24px 20px 84px; background: linear-gradient(120deg, color-mix(in srgb, #8ec5f0 26%, var(--surface)), var(--surface)); border: 1px solid var(--line); border-radius: 28px; box-shadow: var(--soft); }
+.weather::before { content: ""; position: absolute; left: 22px; top: 22px; width: 42px; height: 42px; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fff3b8, var(--lamp) 62%, #e08a1f); box-shadow: 0 0 0 8px rgba(242,181,68,.22), 0 0 28px rgba(242,181,68,.5); }
+.weather b { color: var(--ink); }
+.weather a { color: var(--a-news); }
+.links a { background: var(--surface); border: 1px solid var(--line); border-left: 6px solid var(--accent); box-shadow: var(--soft); border-radius: 18px; }
+.links a:active { background: var(--press); }
+
+/* 新聞卡片：一張一則，來源是淡色小標籤 */
+ol.story { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 820px) { ol.story { grid-template-columns: 1fr 1fr; } }
+ol.story li { margin: 0; padding: 22px 22px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--soft); position: relative; }
+ol.story li::before { content: ""; display: block; width: 44px; height: 6px; margin-bottom: 14px; border-radius: 6px; background: var(--accent); }
+ol.story b { border: 0; padding: 0; margin-bottom: 8px; font-size: 25px; line-height: 1.45; }
+ol.story a { margin: 8px 8px 0 0; padding: 2px 14px; font-size: 17px; color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); }
+ol.story a:active { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); }
+
+/* 股價卡片：第一格是大字，其餘是小卡；漲跌用色塊標籤 */
+.stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 760px) { .stats { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 759px) { .stats .stat:last-child:nth-child(even) { grid-column: 1 / -1; } }
+.stat { position: relative; padding: 16px 18px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--soft); }
+.stat .v { font-family: var(--font-display); font-weight: 900; font-size: 27px; }
+.stat .d { display: inline-block; margin-top: 4px; }
+.stat .d { font-size: 17px; line-height: 1.5; }
+.stat .d.upc, .stat .d.dn { padding: 1px 12px; border-radius: 14px; }
+.stat .d.upc { background: color-mix(in srgb, var(--up) 13%, transparent); }
+.stat .d.dn { background: color-mix(in srgb, var(--down) 15%, transparent); }
+.stats .stat:first-child { grid-column: 1 / -1; padding: 22px 24px 22px; border: 0; color: #fff; background: linear-gradient(155deg, var(--fill), color-mix(in srgb, var(--fill) 68%, #2a1500)); }
+.stats .stat:first-child .k { color: rgba(255,255,255,.86); font-size: 19px; }
+.stats .stat:first-child .v { font-size: 58px; line-height: 1.15; letter-spacing: .01em; }
+.stats .stat:first-child .d { font-size: 21px; color: #fff; background: rgba(255,255,255,.18); }
+.stats .stat:first-child .d.upc { background: rgba(255,255,255,.9); color: #c4281f; }
+.stats .stat:first-child .d.dn { background: rgba(255,255,255,.9); color: #14773c; }
+.note { border-top: 1px dashed var(--line); }
+.note a { color: var(--a-stock); }
+
+/* 食譜與音樂 */
+details { border: 1px solid var(--line); border-left: 1px solid var(--line); border-radius: 24px; box-shadow: var(--soft); overflow: hidden; }
+details[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+summary::after { color: #fff; background: var(--accent); }
+.song { border: 1px solid var(--line); border-left: 6px solid var(--accent); border-radius: 22px; box-shadow: var(--soft); }
+.finder { border-radius: 24px; box-shadow: var(--soft); }
+.finder input { background: var(--bg); }
+.sample { background: var(--note); color: var(--note-ink); border: 0; border-radius: 16px; }
+.stale { background: var(--note); }
+.fs { background: rgba(30,20,14,.62); border-color: rgba(255,255,255,.28); }
+.fs button { color: #f6efe0; }
+.fs button[aria-pressed="true"] { background: #f6c06a; color: #2a1a0c; }
+@media (prefers-reduced-motion: reduce) { .menu a { transition: none; } .menu a:hover { transform: none; } }
+</style>
+
+<style id="var-d">
+/* D 極光與松綠：參考 mintboxx 的氣質——奶油底、柔和彩色光暈、深松綠粗體標題、等寬小標籤 */
+:root{--bg:#fbf6ec;--surface:#ffffff;--ink:#143f33;--body:#454b44;--muted:#666d64;--line:#e3ebe4;--rule2:#c9d8cd;
+--lamp:#2fb582;--glow:#17805c;--time:#143f33;--note:#ffffff;--note-ink:#143f33;--up:#d23b34;--down:#17805c;
+--hl-a:rgba(47,181,130,.28);--hl-b:rgba(232,166,120,.34);
+--f-news:#5a55c8;--a-news:#4c47b8;--f-stock:#17805c;--a-stock:#126a4c;--f-recipe:#c25583;--a-recipe:#a8446e;--f-music:#7b5cff;--a-music:#6544e0;
+--g1:#6f6bd1;--g2:#cc5f8e;
+--tint:rgba(255,255,255,.7);--lift:0 1px 0 rgba(20,63,51,.04),0 18px 40px -26px rgba(20,63,51,.45);--soft:0 1px 0 rgba(20,63,51,.04),0 10px 26px -20px rgba(20,63,51,.4);--press:#eef5ef;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+--font-display:"Fraunces","Songti TC","Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC",Georgia,serif;
+--font-body:"Plus Jakarta Sans","PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei","Heiti TC",sans-serif;
+color-scheme:light}
+@media (prefers-color-scheme: dark){:root{color-scheme:light}}
+#news{--g1:#6f6bd1;--g2:#cc5f8e}#stock{--g1:#17805c;--g2:#4a8df6}#recipe{--g1:#cc5f8e;--g2:#e8a678}#music{--g1:#7b5cff;--g2:#ff7ab8}
+html{background:var(--bg)}
+body{background:transparent!important;background-image:none!important;color:var(--body);position:relative}
+body::before{content:"";position:fixed;left:-15%;right:-15%;top:-12%;height:96vh;z-index:-1;pointer-events:none;filter:blur(36px);opacity:.95;
+ background:radial-gradient(38% 46% at 14% 30%,rgba(160,150,235,.55),transparent 72%),radial-gradient(34% 44% at 84% 18%,rgba(255,160,200,.48),transparent 72%),radial-gradient(40% 44% at 64% 78%,rgba(255,190,150,.42),transparent 72%),radial-gradient(34% 40% at 22% 88%,rgba(150,215,180,.42),transparent 72%)}
+.wrap{max-width:1080px;padding:0 24px 80px}
+h2,ol.story b,.menu a b,summary,.song b,.when-time,.stat .v{color:var(--ink)}
+h2{display:block;font-size:34px;font-weight:900;letter-spacing:.01em;margin:58px 0 20px;padding:0}
+h2::before{display:block;width:56px;height:6px;border-radius:6px;margin-bottom:12px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+h2 small{font-family:var(--mono);font-size:14px;letter-spacing:.08em;color:var(--muted);display:block;margin:6px 0 0;font-weight:400}
+.stamp,.stat .k,.menu a span.upd{font-family:var(--mono);letter-spacing:.04em}
+.stamp{font-size:15px;line-height:1.7}
+a{text-underline-offset:4px}
+em{background:rgba(255,255,255,.7);color:var(--muted);border-color:var(--line)}
+/* 首頁 */
+@media (min-width:900px){
+ #home:not([hidden]){display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:44px;align-items:start;padding-top:72px}
+ #home .fs{top:22px;right:0!important}
+ #home .fs{grid-column:1/-1}
+ #home .hero{grid-column:1;grid-row:2/4;min-height:640px;position:sticky;top:20px}
+ #home .when{grid-column:2;grid-row:2;margin:0;align-self:end}
+ #home .menu{grid-column:2;grid-row:3;margin-top:22px}
+}
+.hero{border-radius:22px;box-shadow:var(--lift);color:#f6efe0;margin:0}
+.hero,.hero h1,.hero-title{color:#f6efe0}
+.hero-title{font-weight:900}
+h1{color:var(--ink)}
+.when{background:rgba(255,255,255,.72);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:var(--soft);margin:-34px 14px 0}
+@media (min-width:900px){.when{margin:0}}
+.when::before{display:none}
+.when-date{font-family:var(--mono);font-size:17px;letter-spacing:.12em;color:var(--muted);font-weight:500}
+.when-date.sun{color:var(--up)}
+.when-time{font-family:var(--font-display);font-style:italic;font-weight:900;font-size:68px;letter-spacing:0;line-height:1.1}
+.when-greet{border-top:1px solid var(--line);color:var(--muted)}
+.weather-now{color:var(--body)}
+.menu a{background:rgba(255,255,255,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:var(--soft)}
+.menu a:hover{transform:translateY(-3px);box-shadow:var(--lift)}
+.menu .ic{background:linear-gradient(150deg,var(--f),color-mix(in srgb,var(--f) 60%,#ff7ab8));height:108px}
+.menu a b{font-weight:900;font-size:27px}
+.menu a span{color:var(--muted)}
+.menu a span.upd{color:var(--a);font-size:14px}
+.menu .go{background:rgba(255,255,255,.9);color:var(--ink);border:0}
+@media (min-width:900px){#home .menu{grid-template-columns:repeat(2,1fr)}}
+/* 內頁頁首：沒有色塊，只有漸層大標題 */
+.band{background:none;box-shadow:none;border-radius:0;color:var(--ink);padding:10px 0 8px;margin:0 0 20px}
+.band::after,.band .art{display:none}
+.band h1{font-size:64px;font-weight:900;letter-spacing:.01em;margin:18px 0 10px;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;width:fit-content;max-width:100%}
+.band .stamp{color:var(--muted)}
+.band .back{background:none;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;color:var(--ink);padding:0;min-height:44px;font-weight:600;font-size:19px}
+.band .stale{background:#fff8e6;color:#4a3320;border-color:#e8b050}
+/* 內文 */
+.lead{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:var(--soft);color:var(--body);padding:24px 28px}
+.lead::before{display:none}
+.lead b{font-family:var(--font-body);color:var(--ink);font-weight:700;background:linear-gradient(transparent 58%,var(--hl-a) 58%)}
+.weather{background:rgba(255,255,255,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.95);border-radius:22px;box-shadow:var(--soft)}
+.weather::before{background:radial-gradient(circle at 38% 36%,#fff3c8,#ffc76b 62%,#ff9f6b);box-shadow:0 0 0 8px rgba(255,190,120,.22),0 0 30px rgba(255,170,120,.5)}
+.weather b{color:var(--ink);background:linear-gradient(transparent 58%,var(--hl-b) 58%)}
+.weather a,.note a,.weather-now a{color:var(--a-news)}
+.links a{background:rgba(255,255,255,.78);border:1px solid var(--line);border-left:1px solid var(--line);border-radius:18px;box-shadow:var(--soft)}
+.links a b{color:var(--ink)}
+ol.story{gap:18px}
+ol.story li{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:22px;box-shadow:var(--soft);padding:26px 26px 20px}
+ol.story li::before{width:36px;height:5px;margin-bottom:16px;background:linear-gradient(90deg,var(--g1),var(--g2))}
+ol.story b{font-weight:900;font-size:26px;letter-spacing:.005em}
+ol.story a{background:none;border:0;border-bottom:1.5px solid color-mix(in srgb,var(--accent) 55%,transparent);border-radius:0;padding:0;margin:8px 18px 0 0;color:var(--accent);font-size:16px;font-weight:600}
+/* 股價 */
+.stat{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:20px;box-shadow:var(--soft)}
+.stat .k{font-size:14px;color:var(--muted)}
+.stat .v{font-family:var(--font-display);font-weight:900;font-style:italic}
+.stats .stat:first-child{background:linear-gradient(150deg,#1c5847,#143f33);color:#fff;border:0;border-radius:24px}
+.stats .stat:first-child .k{color:rgba(255,255,255,.78)}
+.stats .stat:first-child .v{color:#fff;font-size:clamp(44px,13.6vw,72px);font-style:italic;font-weight:900}
+.stats .stat:first-child .d.upc{background:#ffe3df;color:#b3261e}
+.stats .stat:first-child .d.dn{background:#d9f5e6;color:#0f6a3f}
+details,.song,.finder{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:20px;box-shadow:var(--soft)}
+details summary{font-weight:900}
+.back-bottom{background:rgba(255,255,255,.8);border:1px solid var(--line);box-shadow:var(--soft)}
+.fs{background:rgba(255,255,255,.8);border-color:var(--line)}
+.fs span{color:var(--muted)}
+.fs button{color:var(--ink)}
+.fs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+</style>
+
+<style id="var-d2">
+h2,ol.story b,summary,.menu a b,.song b,.band h1{font-family:"Songti TC","Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","PMingLiU",serif}
+.when-time,.stat .v{font-family:"Fraunces","Songti TC","Noto Serif TC",Georgia,serif}
+</style>
+
+<style id="layout-e">
+/* 排版：雜誌封面式首頁 + 內頁分頁切換 */
+#home:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:14px;align-items:stretch}
+#home .menu{display:contents}
+#home .hero{grid-column:1/-1;margin:0;min-height:520px;border-radius:30px}
+#home .when{grid-column:1/-1;margin:-44px 14px 0;position:relative;z-index:2}
+#home .menu a{margin:0}
+#home .m-news{grid-column:1/-1}
+#home .m-music{grid-column:1/-1;flex-direction:row;align-items:stretch}
+#home .m-news .ic{height:190px}
+#home .m-news a b,#home .m-news b{font-size:34px}
+#home .m-music .ic{width:38%;height:auto;min-height:130px;flex:none}
+#home .m-music .go{top:auto;bottom:12px}
+#home .m-music b{font-size:25px}
+#home .m-music>div:nth-child(2){padding:14px 18px;align-self:center}
+#home .m-news>div:nth-child(2){padding:14px 20px 20px}
+#home .m-news span:not(.upd){font-size:20px}
+@media (min-width:900px){
+ #home:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr));gap:18px;padding-top:72px}
+ #home .fs{top:22px;right:0!important}
+ #home .hero{grid-column:1/-1;grid-row:1;min-height:580px;border-radius:34px}
+ #home .when{grid-column:4/7;grid-row:3;margin:0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+ #home .m-news{grid-column:1/4;grid-row:2/4;flex-direction:column}
+ #home .m-news .ic{height:auto;flex:1;min-height:220px}
+ #home .m-stock{grid-column:4/7;grid-row:2;flex-direction:row;align-items:stretch}
+ #home .m-stock .go,#home .m-recipe .go,#home .m-music .go{top:auto;bottom:14px}
+ #home .m-stock .ic{width:46%;height:auto;flex:none}
+ #home .m-stock>div:nth-child(2){align-self:center;padding:14px 18px}
+ #home .m-recipe{grid-column:1/4;grid-row:4;flex-direction:row;align-items:stretch}
+ #home .m-recipe .ic{width:44%;height:auto;min-height:120px;flex:none}
+ #home .m-recipe>div:nth-child(2){align-self:center;padding:14px 18px}
+ #home .m-music{grid-column:4/7;grid-row:4}
+ #home .m-music .ic{width:44%}
+}
+/* 內頁分頁 */
+.tabs{position:sticky;top:0;z-index:6;display:flex;gap:8px;overflow-x:auto;padding:12px 2px 12px;margin:10px -2px 0;scrollbar-width:none;background:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:50px;padding:6px 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--ink);font-family:inherit;font-size:20px;font-weight:700;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs button:focus-visible{outline:4px solid #d9731a;outline-offset:2px}
+.tabpane[hidden]{display:none}
+.tabpane>h2:first-child{margin-top:26px}
+</style>
+<style id="resp-f">
+/* 手機／平板修正 */
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:640px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats .stat:last-child:nth-child(even){grid-column:auto}}
+@media (min-width:1000px){.stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stat{min-width:0;overflow-wrap:anywhere}
+@media (min-width:640px){ol.story{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 平板首頁：4 欄拼貼 */
+@media (min-width:640px) and (max-width:899px){
+ #home:not([hidden]){grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+ #home .hero{min-height:560px}
+ #home .when{grid-column:1/-1;margin:-52px 22px 0;background:rgba(255,253,248,.97);backdrop-filter:none}
+ #home .m-news{grid-column:1/3;grid-row:3/5;flex-direction:column}
+ #home .m-news .ic{height:auto;flex:1;min-height:200px}
+ #home .m-stock,#home .m-recipe,#home .m-music{grid-column:3/5;flex-direction:row;align-items:stretch}
+ #home .m-stock{grid-row:3}#home .m-recipe{grid-row:4}#home .m-music{grid-row:5;grid-column:1/-1}
+ #home .m-stock .ic,#home .m-recipe .ic{width:42%;height:auto;flex:none}
+ #home .m-stock>div:nth-child(2),#home .m-recipe>div:nth-child(2){align-self:center;padding:12px 40px 12px 16px}
+ #home .m-music .ic{width:30%}
+ #home .m-stock .go,#home .m-recipe .go,#home .m-music .go{top:50%;bottom:auto;right:12px;transform:translateY(-50%)}
+}
+/* 手機 */
+@media (max-width:639px){
+ #home .hero{min-height:480px}
+ #home .when{margin:-40px 10px 0}
+ #home .m-music>div:nth-child(2){padding:12px 56px 12px 16px}
+ #home .m-music .go{top:50%;bottom:auto;transform:translateY(-50%)}
+ .stat .v{font-size:24px}
+}
+#home .when{background:#fffdf8!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 14px 34px rgba(20,63,51,.16)}
+@media (min-width:640px) and (max-width:899px){
+ #home .m-stock>div:nth-child(2),#home .m-recipe>div:nth-child(2){padding-right:60px!important}
+ #home .m-stock b,#home .m-recipe b{font-size:26px}
+ #home .m-stock span:not(.upd),#home .m-recipe span:not(.upd){font-size:17px}
+}
+@media (max-width:639px){
+ #home .m-stock b,#home .m-recipe b{font-size:22px;white-space:nowrap}
+ #home .m-stock span,#home .m-recipe span{font-size:16px}
+ #home .m-stock .go,#home .m-recipe .go{width:36px;height:36px;right:8px;top:8px}
+}
+</style>
+
+
 </head>
 <body>
 
@@ -635,6 +960,49 @@ details[open] summary::after { content: "收起來"; }
     check(); setInterval(check, 600000);
     document.addEventListener("visibilitychange", check);
   })();
+</script>
+<script>
+/* 內頁分頁：只在瀏覽器裡把 h2 分組，檔案內容不變，所以每天的更新照舊。沒有 JavaScript 時會顯示全部內容。 */
+(function () {
+  var NAMES = { "今天的天氣": "天氣", "想看詳細，點這裡": "更多連結", "接下來要看什麼": "接下來" };
+  function build(id, first) {
+    var sec = document.getElementById(id);
+    if (!sec || sec.getAttribute("data-tabs")) return;
+    var kids = Array.prototype.slice.call(sec.children), groups = [], cur = null, i, e;
+    for (i = 0; i < kids.length; i++) {
+      e = kids[i];
+      if (e.tagName === "H2") { cur = { h: e, els: [e] }; groups.push(cur); }
+      else if (e.classList.contains("back-bottom")) { cur = null; }
+      else if (cur) { cur.els.push(e); }
+    }
+    if (groups.length < 2) return;
+    var bar = document.createElement("div");
+    bar.className = "tabs"; bar.setAttribute("role", "tablist");
+    sec.insertBefore(bar, groups[0].h);
+    var panes = [], btns = [];
+    groups.forEach(function (g, n) {
+      var pane = document.createElement("div");
+      pane.className = "tabpane"; pane.setAttribute("role", "tabpanel");
+      sec.insertBefore(pane, g.h);
+      g.els.forEach(function (el) { pane.appendChild(el); });
+      var label = (g.h.firstChild && g.h.firstChild.textContent || g.h.textContent).trim();
+      var b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "tab"); b.textContent = NAMES[label] || (label.indexOf("想看") === 0 ? "更多連結" : label);
+      b.addEventListener("click", function () { pick(n, true); });
+      bar.appendChild(b); panes.push(pane); btns.push(b);
+    });
+    function pick(n, scroll) {
+      panes.forEach(function (p, k) { p.hidden = k !== n; btns[k].setAttribute("aria-selected", k === n ? "true" : "false"); });
+      if (scroll) { var r = bar.getBoundingClientRect(); if (r.top < 0 || r.top > 200) window.scrollTo({ top: window.pageYOffset + r.top - 8 }); }
+    }
+    var start = 0;
+    groups.forEach(function (g, n) { var t = (g.h.firstChild && g.h.firstChild.textContent || "").trim(); if (t === first) start = n; });
+    pick(start, false);
+    sec.setAttribute("data-tabs", "1");
+  }
+  function go() { build("news", "台灣"); build("stock", "台股"); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+})();
 </script>
 </body>
 </html>
